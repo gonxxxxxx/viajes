@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rutas al anochecer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: plan de tarde-noche para dos, sereno y cálido.
+   IDEA: el horizonte a las 17:45: el sol se pone tras la Sonsierra y los pueblos encienden sus luces.
+   PICTURE: reloj de la tarde: las cuatro rutas como franjas sobre el paso del día a la noche.
+   COLOUR and TYPE: crepúsculo violeta (#1a1424 → #3a2540), rosa de atardecer #f0a58c, luz de farola #ffe3b8; Marcellus + Manrope.
+   LAYOUT: título y reloj de la tarde; luego una ficha por ruta con horario, qué ver de noche y dónde cenar. */
+:root{color-scheme:dark;--bg:#14101c;--bg2:#1d1726;--ink:#f6efe9;--muted:#b3a7b4;--line:rgba(246,239,233,.13);--rose:#f0a58c;--lamp:#ffe3b8;--sky1:#2a1f3a;--sky2:#6b3b52;--glass:rgba(255,255,255,.05)}
+:root[data-theme=light]{color-scheme:light;--bg:#f7f1ee;--bg2:#efe5e3;--ink:#221a28;--muted:#6d6070;--line:rgba(34,26,40,.13);--rose:#b6563b;--lamp:#8a5a12;--sky1:#e9d6dc;--sky2:#f2c3ae;--glass:rgba(0,0,0,.035)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f7f1ee;--bg2:#efe5e3;--ink:#221a28;--muted:#6d6070;--line:rgba(34,26,40,.13);--rose:#b6563b;--lamp:#8a5a12;--sky1:#e9d6dc;--sky2:#f2c3ae;--glass:rgba(0,0,0,.035)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--rose)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.k{font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:.55rem 1rem;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;font:600 14px Manrope,sans-serif;cursor:pointer;border:0}
+.pill.solid{background:var(--rose);color:#1d1220;box-shadow:none}
+.pill:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--rose);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header.band{background:linear-gradient(180deg,var(--sky1),var(--bg) 85%)}
+.top{display:grid;gap:clamp(18px,3vw,36px)}
+@media(min-width:960px){.top{grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr);align-items:center}}
+.top h1{font-size:clamp(36px,5vw,56px)}
+.top p{color:var(--muted);font-size:17px;max-width:32em;margin:.8rem 0 0}
+.facts{display:flex;flex-wrap:wrap;gap:.5rem;margin-top:1.1rem}
+.facts span{font-size:13.5px;padding:.4rem .8rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);white-space:nowrap}
+.facts b{color:var(--lamp);font-weight:600}
+.clock{border-radius:22px;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);padding:14px 14px 10px}
+.clock .fig{position:relative;height:330px}
+.clock svg{position:absolute;inset:0;width:100%;height:100%}
+.clock .cap{font-size:12.5px;color:var(--muted);margin:.4rem .2rem 0}
+</style>
+<header class="band"><div class="in top">
+  <div>
+    <span class="k">Desde Casa Patio · salida 16:30–17:00</span>
+    <h1>Rutas para ver anochecer (y de noche) en pueblos bonitos</h1>
+    <p>El sol se pone hacia las 17:45. Salís con luz, veis el atardecer desde un mirador y paseáis el pueblo ya iluminado. Luego cena tranquila y a casa sin prisa. (Logroño y Laguardia ya los visteis ayer, así que no salen.)</p>
+    <div class="facts"><span>Puesta de sol <b>≈17:45</b></span><span>Hora azul <b>17:45–18:20</b></span><span>Máximo <b>50 min</b> de coche por tramo</span></div>
+  </div>
+  <div class="clock">
+    <div class="fig"><svg id="clock" role="img" aria-label="Horario de las rutas entre las 16:30 y las 24:00, con la puesta de sol a las 17:45"></svg></div>
+    <p class="cap">Cada franja es una ruta: lo fino es coche y lo grueso, parada. Tocad una para ir a su ficha.</p>
+  </div>
+</div></header>
+
+<style>
+.routes{display:flex;flex-direction:column;gap:clamp(18px,3vw,32px)}
+.rt{display:grid;gap:0;border-radius:24px;overflow:hidden;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);scroll-margin-top:16px}
+@media(min-width:900px){.rt{grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}}
+.rt .ph{position:relative;min-height:240px;background:var(--bg2)}
+.rt .ph img,.rt .ph svg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.rt .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,16,28,0) 40%,rgba(20,16,28,.75));pointer-events:none}
+.rt .tag{position:absolute;left:14px;top:14px;z-index:1;background:var(--rose);color:#1d1220;font:700 13px Manrope,sans-serif;padding:.3rem .7rem;border-radius:999px}
+.rt .ph .ttl{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff}
+.rt .ph .ttl h2{font-size:clamp(28px,3.6vw,40px)}
+.rt .ph .ttl span{font-size:14px;opacity:.85}
+.rt .bd{padding:clamp(16px,2.4vw,28px);display:flex;flex-direction:column;gap:1rem}
+.nums{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.5rem}
+.nums div{padding:.55rem .7rem;border-radius:12px;box-shadow:inset 0 0 0 1px var(--line)}
+.nums b{display:block;font:400 22px/1.15 Marcellus,serif;color:var(--lamp);white-space:nowrap}
+.nums span{font-size:12.5px;color:var(--muted)}
+.sch{list-style:none;margin:0;padding:0}
+.sch li{display:grid;grid-template-columns:4.2rem minmax(0,1fr);gap:.8rem;padding:.55rem 0;border-top:1px solid var(--line)}
+.sch .t{font:400 21px/1.2 Marcellus,serif;color:var(--rose);white-space:nowrap}
+.sch b{font-weight:600}
+.sch p{margin:.1rem 0 0;color:var(--muted);font-size:14.5px}
+.sch li.dr{border:0;padding:.15rem 0;font-size:12.5px;color:var(--muted)}
+.sch li.dr .t{font:600 12.5px Manrope,sans-serif;color:var(--muted)}
+.sch li.sun .t{color:var(--lamp)}
+.eat{padding:.8rem .9rem;border-radius:14px;background:var(--bg2)}
+.eat b{display:block;font-weight:600}
+.eat p{margin:.15rem 0 .5rem;font-size:14.5px;color:var(--muted)}
+.eat .lk{display:flex;flex-wrap:wrap;gap:.4rem}
+.eat .lk a{min-height:38px;padding:.35rem .8rem;font-size:13px}
+.warn{font-size:14px;color:var(--rose);margin:0}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+</style>
+<main class="band"><div class="in routes" id="routes"></div></main>
+
+<style>
+.tips{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,270px),1fr));margin-top:1.1rem}
+.tips div{padding:1rem 1.1rem;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.tips b{display:block;margin-bottom:.2rem}
+.tips p{margin:0;font-size:14.5px;color:var(--muted)}
+footer{padding:1.2rem max(5vw,16px) 2.4rem;color:var(--muted);font-size:13px}
+footer .in{display:flex;flex-direction:column;gap:.4rem}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--rose);color:#1d1220;padding:.7rem 1.1rem;border-radius:999px;font-weight:600;font-size:14px;max-width:calc(100vw - 32px)}
+[hidden]{display:none!important}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="in">
+  <h2 style="font-size:clamp(28px,3.6vw,40px)">Para que salga bien</h2>
+  <div class="tips">
+    <div><b>Salid a las 16:45 como tarde</b><p>Así llegáis al mirador con 30–40 minutos de luz. El color bueno del cielo dura hasta unos 30 minutos después de ponerse el sol.</p></div>
+    <div><b>Abrigo de verdad</b><p>En diciembre, al caer el sol, en los miradores de la Rioja Alta se baja enseguida de 5 °C. Gorro y guantes en el coche.</p></div>
+    <div><b>Cena reservada</b><p>Es puente. Sin prisa por volver, podéis cenar a la hora española. El sábado se cena bien en cualquier sitio; el domingo por la noche muchos restaurantes cierran: llamad antes.</p></div>
+    <div><b>Quien conduce, no cata</b><p>Las vueltas son de noche por carreteras secundarias. El vino, mejor para el que no lleva el coche.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <span>Hora de la puesta de sol calculada para Haro a primeros de diciembre (aproximada). Distancias y tiempos de coche con OSRM (OpenStreetMap), redondeados.</span>
+  <span>Fotos en Wikimedia Commons: Santo Domingo de la Calzada, Jemenuño (CC BY-SA 4.0); San Vicente, Txo (CC BY-SA 4.0); Briones, LBM1948 (CC BY-SA 4.0).</span>
+</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const ta=q=>'https://www.tripadvisor.es/Search?q='+encodeURIComponent(q);
+const dir=pts=>'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(pts[0])+'&destination='+encodeURIComponent(pts[pts.length-1])+'&waypoints='+encodeURIComponent(pts.slice(1,-1).join('|'))+'&travelmode=driving';
+const HOME='Sajazarra, La Rioja';
+const FRIAS='<svg viewBox="0 0 600 400" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><defs><linearGradient id="fs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1b1830"/><stop offset=".6" stop-color="#5a3550"/><stop offset="1" stop-color="#e59a7c"/></linearGradient></defs><rect width="600" height="400" fill="url(#fs)"/><path d="M0 300 L120 260 L200 210 L260 200 L330 205 L420 250 L600 290 V400 H0Z" fill="#2a2134"/><path d="M230 205 V150 h18 v-12 h14 v12 h18 v55z" fill="#1c1626"/><path d="M262 138 v-20 h10 v20z" fill="#1c1626"/><g fill="#ffe3b8"><rect x="244" y="165" width="5" height="8"/><rect x="262" y="172" width="5" height="8"/><circle cx="160" cy="268" r="2.5"/><circle cx="185" cy="255" r="2.5"/><circle cx="210" cy="240" r="2.5"/><circle cx="300" cy="230" r="2.5"/><circle cx="330" cy="240" r="2.5"/><circle cx="360" cy="250" r="2.5"/></g><path d="M0 345 Q150 330 300 342 T600 338 V400 H0Z" fill="#3a4c66"/><path d="M90 340 q25 -18 50 0 q25 -18 50 0 q25 -18 50 0" fill="none" stroke="#16121e" stroke-width="9"/></svg>';
+const R=[
+ {id:'ezcaray',tag:'Para salir ya',n:'Santo Domingo y Ezcaray',sub:'Ya de noche: la catedral iluminada del Camino y cena en Ezcaray',img:'stodomingo',alt:'Catedral de Santo Domingo de la Calzada',
+  start:19.17,km:76,drive:'1 h 10',back:'cuando queráis',
+  s:[['19:10','Salida de Casa Patio'],['d','20 min · 23 km'],['19:30','Santo Domingo de la Calzada','Catedral y torre exenta iluminadas, la plaza del Santo, la calle Mayor y lo que queda de la muralla. En la catedral viven un gallo y una gallina: «donde cantó la gallina después de asada».'],['d','15 min · 15 km'],['20:35','Ezcaray','Paseo por los soportales, la plaza de la Verdura y la iglesia de Santa María la Mayor, con ambiente navideño.'],['21:00','Cena en Ezcaray','Reservad o llamad desde el coche: es sábado de puente.'],['d','35 min · 38 km'],['23:30','Casa Patio','O cuando queráis.']],
+  pts:[HOME,'Catedral de Santo Domingo de la Calzada','Plaza de la Verdura, Ezcaray',HOME],
+  eat:[['El Rincón del Vino','Ezcaray','Cocina tradicional y chuletón muy bien valorados. Los sábados cena de 20:30 a 22:30.','El Rincón del Vino Ezcaray'],['Casa Masip','Ezcaray','Para cenar de pinchos: pedid las alegrías, guindillas de la zona rebozadas y rellenas.','Casa Masip Ezcaray'],['Bar Roypa','Ezcaray','Comida casera con menú de fin de semana a buen precio.','Bar Roypa Ezcaray']],
+  seg:[[19.17,19.5,'d'],[19.5,20.33,'s'],[20.33,20.58,'d'],[20.58,23,'s'],[23,23.58,'d']]},
+ {id:'sonsierra',tag:'La más completa',n:'San Vicente, Labastida y Riscal',sub:'Atardecer desde un castillo, paseo nocturno por Labastida y el Gehry iluminado',img:'svmuralla',alt:'Muralla de San Vicente de la Sonsierra',
+  start:16.75,km:92,drive:'1 h 25',back:'22:45',
+  s:[['16:45','Salida de Casa Patio'],['d','20 min · 24 km'],['17:05','San Vicente de la Sonsierra','Subid al recinto del castillo y la iglesia de Santa María la Mayor: el mirador de la Torre Mayor da a los viñedos, el Ebro y la Sierra Cantabria.'],['sun','17:45','Puesta de sol desde el castillo','La silueta de Briones y el castillo de Davalillo se recortan al fondo.'],['d','5 min · 5 km'],['18:20','Labastida de noche','Villa de Rioja Alavesa al pie de la sierra: casas blasonadas, la iglesia de la Asunción y, arriba, la ermita del Cristo con vistas al valle iluminado.'],['d','20 min · 20 km'],['19:40','Marqués de Riscal iluminado','El edificio de Gehry en Elciego, de noche. Foto desde la carretera o el pueblo.'],['d','25 min · 31 km'],['20:30','Cena de pinchos en Haro','Plaza de la Paz iluminada y ronda por la Herradura, sin mirar el reloj.'],['d','15 min · 12 km'],['22:45','Casa Patio','O cuando queráis.']],
+  pts:[HOME,'Castillo de San Vicente de la Sonsierra','Labastida, Álava','Marqués de Riscal, Elciego','Plaza de la Paz, Haro',HOME],
+  eat:[['La Herradura','Haro','La zona de pinchos de Haro: un vino y un pincho en cada bar.','La Herradura Haro pinchos']],
+  seg:[[16.75,17.08,'d'],[17.08,18.25,'s'],[18.25,18.33,'d'],[18.33,19.33,'s'],[19.33,19.67,'d'],[19.67,19.92,'s'],[19.92,20.33,'d'],[20.33,22.5,'s'],[22.5,22.75,'d']]},
+ {id:'briones',tag:'La más corta',n:'Briones y pinchos en Haro',sub:'El mirador del Ebro al atardecer y la Herradura para cenar de pie',img:'briones',alt:'Briones sobre el valle del Ebro',
+  start:16.83,km:41,drive:'35 min',back:'21:30',
+  s:[['16:50','Salida de Casa Patio'],['d','15 min · 20 km'],['17:05','Briones','Pueblo más bonito de España sobre un cerro. Paseo por la plaza de España, la iglesia de la Asunción y el palacio del Marqués de San Nicolás.'],['sun','17:45','Puesta de sol en el mirador del Ebro','Desde el mirador del paisaje del Ebro se ve el meandro del río, los viñedos y la Sonsierra enfrente.'],['d','10 min · 9 km'],['18:45','Haro','Paseo por la plaza de la Paz iluminada y ronda de pinchos por la Herradura (calle Santo Tomás y alrededores).'],['d','15 min · 12 km'],['21:30','Casa Patio','O más tarde: en Haro se puede alargar.']],
+  pts:[HOME,'Mirador del paisaje del Ebro, Briones','Plaza de la Paz, Haro',HOME],
+  eat:[['La Herradura','Haro','La zona de pinchos de Haro: un vino y un pincho en cada bar. Perfecto para no cenar tarde.','La Herradura Haro pinchos']],
+  seg:[[16.83,17.08,'d'],[17.08,18.5,'s'],[18.5,18.67,'d'],[18.67,21.25,'s'],[21.25,21.5,'d']]},
+ {id:'frias',tag:'La más espectacular',n:'Frías al anochecer',sub:'La ciudad más pequeña de España, colgada sobre el Ebro, con el castillo recortado en el cielo',art:FRIAS,
+  start:16.5,km:98,drive:'1 h 35',back:'22:15',
+  s:[['16:30','Salida de Casa Patio','Esta hay que salir antes.'],['d','46 min · 49 km'],['17:15','Frías','Aparcad abajo, junto al puente medieval con su torre, y subid andando a la muela por las casas colgadas.'],['sun','17:45','Puesta de sol desde el castillo','El valle de Tobalina se apaga a vuestros pies y el pueblo enciende sus farolas.'],['19:30','Cena en Frías'],['d','46 min · 49 km'],['22:15','Casa Patio']],
+  pts:[HOME,'Puente medieval de Frías, Burgos','Castillo de Frías, Burgos',HOME],
+  eat:[['Restaurante Ortiz','Frías','Comida casera junto al castillo, con buenas opiniones por su relación calidad-precio. Llamad: en invierno, de noche, no siempre abren.','Restaurante Ortiz Frías'],['Mesón Fridas','Frías','Mesón rústico en la calle Mercado, 6,8 sobre 10 en GastroRanking.','Mesón Fridas Frías']],
+  warn:'La vuelta es de noche por la sierra: si hay helada, mejor otra ruta.',
+  seg:[[16.5,17.27,'d'],[17.27,21.5,'s'],[21.5,22.27,'d']]}
+];
+
+/* Reloj de la tarde */
+const svg=document.getElementById('clock');
+const draw=()=>{
+  const W=svg.clientWidth,H=svg.clientHeight; if(!W)return;
+  const narrow=W<520, L=narrow?8:12, Rr=W-12, T0=16.5,T1=24, x=t=>L+(t-T0)/(T1-T0)*(Rr-L);
+  const top=34,rowH=(H-top-30)/R.length;
+  let s='<defs><linearGradient id="sky" x1="0" x2="1"><stop offset="0" stop-color="var(--sky2)" stop-opacity=".55"/><stop offset="'+((17.75-T0)/(T1-T0))+'" stop-color="var(--rose)" stop-opacity=".35"/><stop offset="'+((18.35-T0)/(T1-T0))+'" stop-color="var(--sky1)" stop-opacity=".5"/><stop offset="1" stop-color="var(--bg)" stop-opacity="0"/></linearGradient></defs>';
+  s+='<rect x="'+L+'" y="'+top+'" width="'+(Rr-L)+'" height="'+(H-top-30)+'" rx="12" fill="url(#sky)"/>';
+  for(let h=17;h<=(narrow?23:24);h++){const X=x(h);s+='<line x1="'+X+'" x2="'+X+'" y1="'+top+'" y2="'+(H-30)+'" stroke="var(--line)"/><text x="'+X+'" y="'+(H-10)+'" font-size="12" fill="var(--muted)" text-anchor="'+(h===24?'end':h===17&&narrow?'start':'middle')+'">'+h+':00</text>';}
+  const sx=x(17.75);
+  s+='<line x1="'+sx+'" x2="'+sx+'" y1="'+(top-6)+'" y2="'+(H-30)+'" stroke="var(--lamp)" stroke-width="2" stroke-dasharray="4 4"/>';
+  s+='<circle cx="'+sx+'" cy="'+(top-14)+'" r="7" fill="var(--lamp)"/><text x="'+(sx+12)+'" y="'+(top-9)+'" font-size="13" fill="var(--lamp)">Puesta de sol 17:45</text>';
+  R.forEach((r,i)=>{const y=top+rowH*i+rowH/2;
+    s+='<g class="row" data-go="'+r.id+'" style="cursor:pointer"><rect x="'+L+'" y="'+(y-rowH/2)+'" width="'+(Rr-L)+'" height="'+rowH+'" fill="transparent"/>';
+    r.seg.forEach(g=>{const a=x(g[0]),b=x(g[1]);s+=g[2]==='d'?'<line x1="'+a+'" x2="'+b+'" y1="'+y+'" y2="'+y+'" stroke="var(--ink)" stroke-opacity=".55" stroke-width="2"/>':'<rect x="'+a+'" y="'+(y-7)+'" width="'+Math.max(4,b-a)+'" height="14" rx="7" fill="var(--rose)"/>';});
+    s+='<text x="'+(x(r.start)+2)+'" y="'+(y-14)+'" font-size="'+(narrow?12:14)+'" fill="var(--ink)" font-weight="600" paint-order="stroke" stroke="var(--bg2)" stroke-width="4">'+(i+1)+'. '+esc(r.n)+'</text>';
+    const end=r.seg[r.seg.length-1][1];s+='<text x="'+(x(end)-2)+'" y="'+(y+24)+'" font-size="12" fill="var(--muted)" text-anchor="end" paint-order="stroke" stroke="var(--bg2)" stroke-width="4">casa '+esc(r.back)+'</text></g>';
+  });
+  svg.innerHTML=s;
+};
+const ro=new ResizeObserver(draw);ro.observe(svg);
+svg.addEventListener('click',e=>{const g=e.target.closest('[data-go]');if(g)document.getElementById('r-'+g.getAttribute('data-go')).scrollIntoView({behavior:'smooth',block:'start'});});
+
+/* Rutas */
+document.getElementById('routes').innerHTML=R.map((r,i)=>'<article class="rt" id="r-'+r.id+'"><div class="ph">'+(r.img?'<img src="g/'+r.img+'.webp" alt="'+esc(r.alt)+'" loading="lazy">':r.art)+'<span class="tag">'+(i+1)+' · '+esc(r.tag)+'</span><div class="ttl"><h2>'+esc(r.n)+'</h2><span>'+esc(r.sub)+'</span></div></div>'+
+ '<div class="bd"><div class="nums"><div><b>'+r.km+' km</b><span>en total</span></div><div><b>'+esc(r.drive)+'</b><span>de coche</span></div><div><b>'+esc(r.back)+'</b><span>en casa, sin prisa</span></div></div>'+
+ '<ol class="sch">'+r.s.map(x=>x[0]==='d'?'<li class="dr"><span class="t">Coche</span><span>'+esc(x[1])+'</span></li>':x[0]==='sun'?'<li class="sun"><span class="t">'+x[1]+'</span><div><b>'+esc(x[2])+'</b>'+(x[3]?'<p>'+esc(x[3])+'</p>':'')+'</div></li>':'<li><span class="t">'+x[0]+'</span><div><b>'+esc(x[1])+'</b>'+(x[2]?'<p>'+esc(x[2])+'</p>':'')+'</div></li>').join('')+'</ol>'+
+ r.eat.map(e=>'<div class="eat"><span class="k">'+esc(e[1])+'</span><b>'+esc(e[0])+'</b><p>'+esc(e[2])+'</p><div class="lk"><a class="pill" href="'+ta(e[3])+'" target="_blank" rel="noopener">Tripadvisor</a><a class="pill" href="'+gm(e[3])+'" target="_blank" rel="noopener">Google Maps</a></div></div>').join('')+
+ (r.warn?'<p class="warn">'+esc(r.warn)+'</p>':'')+
+ '<div class="acts"><a class="pill solid" href="'+dir(r.pts)+'" target="_blank" rel="noopener">Abrir la ruta en Google Maps</a><button class="pill" type="button" data-copy="'+i+'">Copiar para WhatsApp</button></div></div></article>').join('');
+
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3000);};
+document.getElementById('routes').addEventListener('click',e=>{const b=e.target.closest('[data-copy]');if(!b)return;const r=R[+b.getAttribute('data-copy')];
+  const txt='Esta tarde: '+r.n+' ('+r.km+' km, '+r.drive+' de coche)\n\n'+r.s.filter(x=>x[0]!=='d').map(x=>x[0]==='sun'?x[1]+' '+x[2]:x[0]+' '+x[1]).join('\n')+'\n\nRuta: '+dir(r.pts);
+  const fb=()=>{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Ruta copiada');}catch(x){toast('No se ha podido copiar');}a.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast('Ruta copiada. Pegadla en WhatsApp.'),fb);else fb();
+});
+}
+</script>
+</body>
+</html>

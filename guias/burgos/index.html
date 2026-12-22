@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ruta a Burgos</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400;500;600;700&display=swap">
+<style>
+/* VOICE: hoja de ruta de viaje, cálida y tranquila, como la guía de Sajazarra.
+   IDEA: el mapa de carretera plegado que se lleva en el coche, con la ruta marcada a rotulador.
+   PICTURE: mapa del norte de Burgos con las paradas numeradas y el trazado del día.
+   COLOUR and TYPE: noche de diciembre (#0d0c0b), arena #E8C9A8 para la ruta; Marcellus + Manrope.
+   LAYOUT: mapa grande arriba con las cifras del día, horario con horas colgadas, paradas, comer, plan B. */
+:root{color-scheme:dark;--bg:#0d0c0b;--bg2:#161412;--ink:#f3eee8;--muted:#a59d93;--line:rgba(243,238,232,.12);--sand:#E8C9A8;--rust:#d98c5f;--ok:#9fd6a6;--warn:#f0b67a;--glass:rgba(255,255,255,.045)}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f1ea;--bg2:#ece5db;--ink:#1d1a17;--muted:#6c645b;--line:rgba(29,26,23,.13);--sand:#9a6a3c;--rust:#b2582c;--ok:#2f7d3b;--warn:#a6611d;--glass:rgba(0,0,0,.035)}
+@media (prefers-color-scheme:light){:root:not([data-theme=dark]){color-scheme:light;--bg:#f6f1ea;--bg2:#ece5db;--ink:#1d1a17;--muted:#6c645b;--line:rgba(29,26,23,.13);--sand:#9a6a3c;--rust:#b2582c;--ok:#2f7d3b;--warn:#a6611d;--glass:rgba(0,0,0,.035)}}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Marcellus,Georgia,serif;font-weight:400;line-height:1.08;text-wrap:balance;margin:0}
+a{color:var(--sand)}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+.k{font-size:13px;color:var(--muted)}
+.pill{display:inline-flex;align-items:center;gap:.4rem;min-height:44px;padding:.55rem 1rem;border-radius:999px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);text-decoration:none;font:600 14px Manrope,sans-serif;cursor:pointer;border:0}
+.pill.solid{background:var(--sand);color:#1b1612;box-shadow:none}
+.pill:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--sand);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{display:grid;gap:clamp(20px,3vw,40px);grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.hero{grid-template-columns:minmax(0,.9fr) minmax(0,1.25fr);align-items:center}}
+.hero h1{font-size:clamp(36px,5.2vw,58px)}
+.hero p.lead{font-size:17px;color:var(--muted);max-width:34em;margin:.9rem 0 1.2rem}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.6rem;margin:0 0 1.2rem}
+.stats div{padding:.75rem .9rem;border-radius:14px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.stats b{display:block;font:400 clamp(22px,3vw,30px)/1.1 Marcellus,serif;color:var(--sand)}
+.stats span{font-size:13px;color:var(--muted)}
+.acts{display:flex;flex-wrap:wrap;gap:.5rem}
+.map{margin:0;position:relative;border-radius:22px;overflow:hidden;background:var(--bg2);box-shadow:inset 0 0 0 1px var(--line);aspect-ratio:9/7;max-width:100%}
+.map svg{position:absolute;inset:0;width:100%;height:100%}
+.cap{font-size:13px;color:var(--muted);margin:.5rem 0 0}
+</style>
+<header class="band"><div class="in hero">
+  <div>
+    <span class="k">Excursión de día desde Casa Patio · ideal para el domingo 6</span>
+    <h1>De Sajazarra a Burgos por pueblos de piedra</h1>
+    <p class="lead">El desfiladero de Pancorbo, Frías y sus casas colgadas sobre el Ebro, las cascadas de Tobera, el monasterio de Oña y las salinas de Poza de la Sal, y una parada en el tanque de Quintanilla-Cabe Rojas. Al final, comida en Burgos, la catedral y las luces de Navidad.</p>
+    <div class="stats">
+      <div><b>≈235 km</b><span>ida y vuelta</span></div>
+      <div><b>≈3 h 30</b><span>de coche, en 7 tramos</span></div>
+      <div><b>5 pueblos + el tanque</b><span>dos de «Los más bonitos»</span></div>
+      <div><b>09:00 → 21:00</b><span>salida y vuelta a casa</span></div>
+    </div>
+    <div class="acts">
+      <a class="pill solid" id="gm-all" target="_blank" rel="noopener">Abrir la ruta en Google Maps</a>
+      <button class="pill" id="copy" type="button">Copiar para WhatsApp</button>
+    </div>
+  </div>
+  <div><figure class="map" aria-label="Mapa de la ruta: Sajazarra, Frías, Tobera, Oña, Poza de la Sal, Burgos y vuelta">
+    <svg id="map" viewBox="0 0 900 700" role="img"></svg>
+  </figure><p class="cap">Trazado aproximado: el coche va por carreteras de la Bureba y vuelve por la A-1.</p></div>
+</div></header>
+
+<style>
+.tl{list-style:none;margin:1.4rem 0 0;padding:0;display:flex;flex-direction:column}
+.tl li{display:grid;grid-template-columns:5.2rem minmax(0,1fr);gap:1rem;padding:.9rem 0;border-top:1px solid var(--line)}
+.tl .t{font:400 26px/1.1 Marcellus,serif;color:var(--sand);white-space:nowrap}
+.tl b{font-weight:600}
+.tl p{margin:.15rem 0 0;color:var(--muted);font-size:15px}
+.tl li.drive{padding:.35rem 0;border:0;color:var(--muted);font-size:13px}
+.tl li.drive .t{font:600 13px Manrope,sans-serif;color:var(--muted)}
+.h2{font-size:clamp(30px,4vw,44px)}
+.sub{color:var(--muted);max-width:44em;margin:.5rem 0 0}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="in">
+  <h2 class="h2">El día, hora a hora</h2>
+  <p class="sub">Pensado para que la catedral os pille por la tarde: el domingo hay misas por la mañana y durante el culto no hay visita. Anochece hacia las 17:50, así que los pueblos van primero.</p>
+  <ol class="tl" id="tl"></ol>
+</div></section>
+
+<style>
+.stops{display:grid;gap:1rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,330px),1fr));margin-top:1.4rem}
+.st{display:flex;flex-direction:column;border-radius:20px;overflow:hidden;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line)}
+.st .ph{aspect-ratio:16/9;background:var(--bg2);position:relative}
+.st .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.st .ph svg{width:100%;height:100%;display:block}
+.st .n{position:absolute;left:12px;top:12px;width:34px;height:34px;border-radius:50%;background:var(--sand);color:#1b1612;display:grid;place-items:center;font:700 15px Manrope,sans-serif}
+.st .bd{padding:1rem 1.1rem 1.15rem;display:flex;flex-direction:column;gap:.55rem;flex:1}
+.st h3{font-size:26px}
+.st .meta{display:flex;flex-wrap:wrap;gap:.35rem}
+.st .meta span{font-size:12.5px;padding:.2rem .6rem;border-radius:999px;box-shadow:inset 0 0 0 1px var(--line);color:var(--muted);white-space:nowrap}
+.st .meta span.b{color:var(--ok);box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--ok) 45%,transparent)}
+.st p{margin:0;font-size:15px}
+.st ul{margin:0;padding-left:1.1rem;font-size:15px}
+.st .tip{font-size:14px;color:var(--warn)}
+.st .lk{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.4rem}
+.st .lk a{min-height:40px;padding:.45rem .85rem;font-size:13px}
+</style>
+<section class="band"><div class="in">
+  <h2 class="h2">Las paradas</h2>
+  <p class="sub">Frías y Poza de la Sal están en la lista de Los Pueblos Más Bonitos de España. Pancorbo, Tobera y Oña os pillan de camino y merecen la parada.</p>
+  <div class="stops" id="stops"></div>
+</div></section>
+
+<style>
+.eat{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));margin-top:1.3rem}
+.eat article{padding:1rem 1.1rem;border-radius:18px;background:var(--glass);box-shadow:inset 0 0 0 1px var(--line);display:flex;flex-direction:column;gap:.4rem}
+.eat h3{font-size:22px}
+.eat .sc{font:400 28px/1 Marcellus,serif;color:var(--sand)}
+.eat .sc small{font:500 12px Manrope,sans-serif;color:var(--muted);margin-left:.3rem}
+.eat p{margin:0;font-size:14.5px;color:var(--muted)}
+.eat .lk{display:flex;flex-wrap:wrap;gap:.4rem;margin-top:auto;padding-top:.3rem}
+.eat .lk a{min-height:40px;padding:.4rem .8rem;font-size:13px}
+.note{font-size:13px;color:var(--muted);margin-top:.9rem}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="in">
+  <h2 class="h2">Dónde comer</h2>
+  <p class="sub">En Burgos, morcilla y lechazo. Un domingo de puente, reservad: la comida es a las 15:15, cuando ya estará lleno.</p>
+  <div class="eat" id="eat"></div>
+  <p class="note">Nota de 0 a 10 de GastroRanking, que junta opiniones de varias webs (entre ellas Tripadvisor). Cobo Tradición está en la Guía Michelin.</p>
+</div></section>
+
+<style>
+.alt{display:grid;gap:1.2rem;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.alt{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}}
+.alt .ph{border-radius:20px;overflow:hidden;aspect-ratio:16/10}
+.alt .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.legs{list-style:none;padding:0;margin:1rem 0;display:flex;flex-direction:column;gap:.4rem}
+.legs li{display:flex;justify-content:space-between;gap:1rem;padding:.55rem 0;border-bottom:1px solid var(--line);font-size:15px}
+.legs li span:last-child{color:var(--muted);white-space:nowrap}
+</style>
+<section class="band"><div class="in alt">
+  <div>
+    <h2 class="h2">Plan B: por el Camino de Santiago</h2>
+    <p class="sub">Más corto (183 km y unas 2 h 25 de coche) y sin carreteras de montaña, por si llueve o salís tarde. Menos pueblo bonito y más Camino.</p>
+    <ul class="legs" id="legs"></ul>
+    <a class="pill" id="gm-b" target="_blank" rel="noopener">Abrir el plan B en Google Maps</a>
+  </div>
+  <figure class="ph" style="margin:0"><img src="g/stodomingo.webp" alt="Catedral de Santo Domingo de la Calzada"></figure>
+</div></section>
+
+<style>
+.tips{display:grid;gap:.8rem;grid-template-columns:repeat(auto-fill,minmax(min(100%,280px),1fr));margin-top:1.2rem}
+.tips div{padding:1rem 1.1rem;border-radius:16px;box-shadow:inset 0 0 0 1px var(--line)}
+.tips b{display:block;margin-bottom:.2rem}
+.tips p{margin:0;font-size:14.5px;color:var(--muted)}
+footer{padding:1.4rem max(5vw,16px) 2.4rem;color:var(--muted);font-size:13px}
+footer .in{display:flex;flex-direction:column;gap:.5rem}
+.toast{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--sand);color:#1b1612;padding:.7rem 1.1rem;border-radius:999px;font-weight:600;font-size:14px;max-width:calc(100vw - 32px)}
+[hidden]{display:none!important}
+</style>
+<section class="band" style="background:var(--bg2)"><div class="in">
+  <h2 class="h2">Antes de salir</h2>
+  <div class="tips">
+    <div><b>Domingo, festivo</b><p>La catedral no se visita durante la misa (domingos a las 10:00 y a las 12:00). Por eso va por la tarde.</p></div>
+    <div><b>Horarios de invierno</b><p>Catedral de Burgos: de 09:30 a 18:00 la entrada; se puede seguir dentro hasta las 19:00. Castillo de Frías: abre a las 10:30.</p></div>
+    <div><b>Oña, llamad antes</b><p>El monasterio tiene visita turística con reserva: 697 893 505. Si está cerrado, el paseo por el pueblo y la fachada valen la parada.</p></div>
+    <div><b>Navidad en Burgos</b><p>Las luces se encendieron el 4 de diciembre y hay mercado navideño junto a la catedral. Buen final de día.</p></div>
+    <div><b>Frío y carretera</b><p>La subida de Frías a Oña pasa por puerto. Mirad el tiempo la noche antes: si hay hielo, haced el plan B.</p></div>
+    <div><b>Aparcar</b><p>En Frías, abajo, junto al puente, y se sube andando. En Burgos, parking de la Plaza Mayor o del Castillo.</p></div>
+  </div>
+</div></section>
+
+<footer><div class="in">
+  <span>Tiempos de coche calculados con OSRM (OpenStreetMap) y redondeados; el desvío al tanque es una estimación. Horarios y precios de las webs oficiales de la Catedral de Burgos, Turismo de Castilla y León y Los Pueblos Más Bonitos de España, vistos el 5 de diciembre de 2026: confirmadlos antes de ir.</span>
+  <span>Fotos: Catedral de Burgos, Carlos Delgado (CC BY-SA 3.0 es); Santo Domingo de la Calzada, Jemenuño (CC BY-SA 4.0), en Wikimedia Commons.</span>
+</div></footer>
+<div class="toast" id="toast" role="status" hidden></div>
+
+<script>
+{
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const P={
+  saja:{n:'Sajazarra',lon:-2.960,lat:42.588,q:'Sajazarra, La Rioja'},
+  pancorbo:{n:'Pancorbo',lon:-3.1117,lat:42.6347,q:'Pancorbo, Burgos'},
+  frias:{n:'Frías',lon:-3.2928,lat:42.7616,q:'Frías, Burgos'},
+  tobera:{n:'Tobera',lon:-3.2869,lat:42.7563,q:'Cascadas de Tobera, Burgos'},
+  ona:{n:'Oña',lon:-3.4119,lat:42.7317,q:'Monasterio de San Salvador, Oña, Burgos'},
+  poza:{n:'Poza de la Sal',lon:-3.5089,lat:42.6703,q:'Poza de la Sal, Burgos'},
+  tanque:{n:'El tanque',lon:-3.553,lat:42.597,q:'Tanque M-60 Patton, Quintanilla-Cabe Rojas, Burgos'},
+  burgos:{n:'Burgos',lon:-3.697,lat:42.344,q:'Catedral de Burgos'},
+  haro:{n:'Haro',lon:-2.847,lat:42.577,ref:1},
+  miranda:{n:'Miranda de Ebro',lon:-2.947,lat:42.686,ref:1},
+  briv:{n:'Briviesca',lon:-3.323,lat:42.549,ref:1},
+  sto:{n:'Sto. Domingo',lon:-2.953,lat:42.441,b:1,q:'Santo Domingo de la Calzada'},
+  bel:{n:'Belorado',lon:-3.1915,lat:42.4205,b:1,q:'Belorado, Burgos'},
+  sjo:{n:'S. Juan de Ortega',lon:-3.4366,lat:42.3757,b:1,q:'San Juan de Ortega, Burgos'}
+};
+const ROUTE=['saja','pancorbo','frias','tobera','ona','poza','tanque','burgos','saja'], ROUTEB=['saja','sto','bel','sjo','burgos','saja'];
+const gmDir=r=>{const o=P[r[0]].q,d=P[r[r.length-1]].q,w=r.slice(1,-1).map(k=>P[k].q).join('|');return 'https://www.google.com/maps/dir/?api=1&origin='+encodeURIComponent(o)+'&destination='+encodeURIComponent(d)+'&waypoints='+encodeURIComponent(w)+'&travelmode=driving';};
+const gm=q=>'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q);
+const ta=q=>'https://www.tripadvisor.es/Search?q='+encodeURIComponent(q);
+document.getElementById('gm-all').href=gmDir(ROUTE);
+document.getElementById('gm-b').href=gmDir(ROUTEB);
+
+/* Mapa */
+const X=lon=>40+(lon+3.78)/0.97*820, Y=lat=>40+(42.83-lat)/0.53*620;
+const svg=document.getElementById('map');
+const pts=r=>r.map(k=>X(P[k].lon).toFixed(1)+','+Y(P[k].lat).toFixed(1)).join(' ');
+let s='<defs><pattern id="gr" width="60" height="60" patternUnits="userSpaceOnUse"><path d="M60 0H0V60" fill="none" stroke="currentColor" stroke-opacity=".06"/></pattern></defs>';
+s+='<rect width="900" height="700" fill="url(#gr)" style="color:var(--ink)"/>';
+/* Ebro, aproximado */
+s+='<path d="M'+[[-3.30,42.80],[-3.27,42.77],[-3.18,42.74],[-3.05,42.70],[-2.95,42.68],[-2.90,42.64],[-2.86,42.60],[-2.80,42.58],[-2.70,42.55]].map(p=>X(p[0]).toFixed(0)+' '+Y(p[1]).toFixed(0)).join(' L')+'" fill="none" stroke="#6fa3c7" stroke-opacity=".55" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>';
+s+='<text x="'+X(-3.0)+'" y="'+(Y(42.70)-12)+'" font-size="15" fill="#6fa3c7" fill-opacity=".9" font-style="italic">Ebro</text>';
+s+='<polyline points="'+pts(ROUTEB)+'" fill="none" stroke="var(--muted)" stroke-opacity=".55" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/>';
+s+='<polyline points="'+pts(ROUTE)+'" fill="none" stroke="var(--sand)" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity=".95"/>';
+const LBL={saja:[-16,30,'end'],pancorbo:[-14,26,'end'],frias:[-14,-16,'end'],tobera:[16,22,'start'],ona:[-14,-12,'end'],poza:[-16,6,'end'],tanque:[-16,8,'end'],burgos:[16,6,'start'],haro:[10,-10,'start'],miranda:[-10,-10,'end'],briv:[10,18,'start'],sto:[12,18,'start'],bel:[0,26,'middle'],sjo:[0,26,'middle']};
+let num=0;
+Object.keys(P).forEach(k=>{const p=P[k],x=X(p.lon),y=Y(p.lat),l=LBL[k];
+  if(p.ref){s+='<circle cx="'+x+'" cy="'+y+'" r="4" fill="var(--muted)"/><text x="'+(x+l[0])+'" y="'+(y+l[1])+'" font-size="19" fill="var(--muted)" text-anchor="'+l[2]+'">'+esc(p.n)+'</text>';return;}
+  if(p.b){s+='<circle cx="'+x+'" cy="'+y+'" r="5" fill="var(--bg2)" stroke="var(--muted)" stroke-width="2"/><text x="'+(x+l[0])+'" y="'+(y+l[1])+'" font-size="19" fill="var(--muted)" text-anchor="'+l[2]+'">'+esc(p.n)+'</text>';return;}
+  const big=k==='saja'||k==='burgos';
+  s+='<circle cx="'+x+'" cy="'+y+'" r="'+(big?11:9)+'" fill="'+(big?'var(--ink)':'var(--sand)')+'" stroke="var(--bg2)" stroke-width="3"/>';
+  s+='<text x="'+(x+l[0])+'" y="'+(y+l[1])+'" font-size="'+(big?30:26)+'" font-family="Marcellus,serif" fill="var(--ink)" text-anchor="'+l[2]+'" paint-order="stroke" stroke="var(--bg2)" stroke-width="5">'+esc(k==='saja'?'Casa Patio · Sajazarra':p.n)+'</text>';
+});
+s+='<g transform="translate(830 70)"><path d="M0 -26 L8 0 L0 -6 L-8 0Z" fill="var(--ink)"/><text y="20" font-size="15" fill="var(--muted)" text-anchor="middle">N</text></g>';
+s+='<g transform="translate(40 640)"><line x1="0" x2="'+(20/(0.97*82)*820).toFixed(0)+'" y1="0" y2="0" stroke="var(--muted)" stroke-width="2"/><text x="0" y="-8" font-size="13" fill="var(--muted)">20 km</text></g>';
+s+='<g transform="translate(560 640)" font-size="13" fill="var(--muted)"><line x1="0" x2="34" y1="0" y2="0" stroke="var(--sand)" stroke-width="6" stroke-linecap="round"/><text x="44" y="5">Ruta del día</text><line x1="150" x2="184" y1="0" y2="0" stroke="var(--muted)" stroke-width="3" stroke-dasharray="2 9" stroke-linecap="round"/><text x="194" y="5">Plan B</text></g>';
+svg.innerHTML=s;
+
+/* Horario */
+const TL=[
+ ['09:00','Salida de Casa Patio','Café antes de salir: hasta Frías no hay mucho.'],
+ ['d','17 min · 19 km'],
+ ['09:20','Pancorbo','Pueblo de calles escalonadas a la boca del desfiladero. Paseo por el casco y foto de las paredes de roca.'],
+ ['d','32 min · 32 km hasta Frías'],
+ ['10:30','Frías','Aparcad junto al puente medieval y subid andando por las casas colgadas. Llegáis justo cuando abre el castillo.'],
+ ['d','3 min · 1 km'],
+ ['11:40','Cascadas de Tobera','Paseo corto junto al río Molinar, entre la ermita y el puente romano.'],
+ ['d','30 min · 25 km'],
+ ['12:40','Oña','Monasterio de San Salvador, panteón de condes y reyes de Castilla. Llamad antes para la visita.'],
+ ['d','18 min · 16 km'],
+ ['13:35','Poza de la Sal','Mirador del castillo de los Rojas y las salinas a vuestros pies.'],
+ ['d','≈15 min · 15 km'],
+ ['14:20','El tanque','Un M-60 Patton en medio de Quintanilla-Cabe Rojas. Foto y seguimos.'],
+ ['d','≈40 min · 45 km hasta Burgos'],
+ ['15:15','Comida en Burgos','Morcilla y lechazo. Reservado, mejor.'],
+ ['16:45','Catedral de Burgos','Gótico de primera: el cimborrio, la capilla del Condestable, el Papamoscas. Entrada hasta las 18:00.'],
+ ['18:30','Luces y mercado de Navidad','Paseo por el Espolón y la Plaza Mayor. Un vino caliente y a casa.'],
+ ['d','54 min · 83 km por la A-1'],
+ ['21:00','Casa Patio','Cena tranquila en casa.']
+];
+document.getElementById('tl').innerHTML=TL.map(r=>r[0]==='d'?'<li class="drive"><span class="t">Coche</span><span>'+esc(r[1])+'</span></li>':'<li><span class="t">'+r[0]+'</span><div><b>'+esc(r[1])+'</b><p>'+esc(r[2])+'</p></div></li>').join('');
+
+/* Paradas */
+const ART={
+ frias:'<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2a3240"/><path d="M0 150 Q80 140 160 148 T320 145 V180 H0Z" fill="#3b5a6e"/><path d="M110 120 L130 70 L190 70 L215 120Z" fill="#8a7a66"/><rect x="150" y="40" width="22" height="40" fill="#a8977f"/><path d="M146 40h30l-4-8h-22z" fill="#c9b79c"/><path d="M60 128 q18 -14 36 0 q18 -14 36 0 q18 -14 36 0" fill="none" stroke="#c9b79c" stroke-width="6"/><path d="M0 128h320" stroke="#c9b79c" stroke-width="3"/><circle cx="270" cy="38" r="12" fill="#E8C9A8" opacity=".85"/></svg>',
+ tobera:'<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#23332d"/><path d="M0 60 L120 40 L140 180 H0Z" fill="#33473d"/><path d="M200 30 L320 50 V180 H180Z" fill="#33473d"/><path d="M140 40 C150 80 145 120 160 180 M160 40 C168 85 162 130 178 180" stroke="#cfe6f2" stroke-width="7" fill="none" opacity=".85"/><path d="M0 160 Q160 140 320 165 V180 H0Z" fill="#4f7a8f"/><rect x="232" y="78" width="30" height="26" fill="#b9a88f"/><path d="M228 78 L247 62 L266 78Z" fill="#8a5a3c"/></svg>',
+ ona:'<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2b2a33"/><path d="M0 150 H320 V180 H0Z" fill="#3a3540"/><rect x="70" y="70" width="180" height="80" fill="#a8977f"/><rect x="200" y="40" width="40" height="110" fill="#b9a88f"/><path d="M196 40 L220 22 L244 40Z" fill="#8a7a66"/><path d="M135 150 V110 a25 25 0 0 1 50 0 V150Z" fill="#3a3540"/><g fill="#6f6252"><rect x="90" y="90" width="14" height="22" rx="7"/><rect x="215" y="60" width="10" height="18" rx="5"/></g><circle cx="60" cy="40" r="10" fill="#E8C9A8" opacity=".7"/></svg>',
+ pancorbo:'<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2c3038"/><path d="M0 0 H95 L120 60 L110 180 H0Z" fill="#6d6457"/><path d="M320 0 H215 L195 70 L210 180 H320Z" fill="#5f574b"/><path d="M95 0 L120 60 L110 180" fill="none" stroke="#8a7f6e" stroke-width="3"/><g fill="#c9b79c"><rect x="120" y="120" width="22" height="20"/><rect x="145" y="112" width="20" height="28"/><rect x="168" y="122" width="24" height="18"/></g><g fill="#8a5a3c"><path d="M118 120 L131 110 L144 120Z"/><path d="M143 112 L155 102 L167 112Z"/><path d="M166 122 L180 112 L194 122Z"/></g><path d="M0 160 Q160 150 320 162 V180 H0Z" fill="#3d4237"/><circle cx="160" cy="30" r="10" fill="#E8C9A8" opacity=".75"/></svg>',
+ tanque:'<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2b2f2a"/><path d="M0 140 H320 V180 H0Z" fill="#3d4237"/><rect x="40" y="128" width="30" height="14" fill="#a8977f"/><path d="M36 128 L55 116 L74 128Z" fill="#8a5a3c"/><g fill="#5d6b4a"><rect x="110" y="104" width="150" height="26" rx="6"/><path d="M150 104 q5 -22 40 -22 q32 0 38 22z"/><rect x="222" y="86" width="78" height="7" rx="3"/></g><rect x="104" y="126" width="162" height="20" rx="10" fill="#33382d"/><g fill="#5d6b4a"><circle cx="122" cy="136" r="6"/><circle cx="148" cy="136" r="6"/><circle cx="174" cy="136" r="6"/><circle cx="200" cy="136" r="6"/><circle cx="226" cy="136" r="6"/><circle cx="250" cy="136" r="6"/></g><circle cx="60" cy="40" r="10" fill="#E8C9A8" opacity=".7"/></svg>',
+ poza:'<svg viewBox="0 0 320 180" aria-hidden="true"><rect width="320" height="180" fill="#2f2a26"/><path d="M0 180 V120 Q90 70 170 60 L230 40 Q280 60 320 90 V180Z" fill="#6b5a48"/><path d="M200 46 l10 -20 h20 l6 20z" fill="#a8977f"/><g fill="#e9e3d6" opacity=".85"><rect x="30" y="140" width="40" height="10"/><rect x="80" y="132" width="44" height="10"/><rect x="40" y="156" width="56" height="10"/><rect x="110" y="150" width="40" height="10"/></g><path d="M0 172 Q160 160 320 175 V180 H0Z" fill="#4a3f35"/></svg>'
+};
+const ST=[
+ {k:'pancorbo',n:'Pancorbo',t:'40 min',b:'Gratis',p:'Un pueblo de unos 500 vecinos con las calles escalonadas en la ladera, a la boca del desfiladero que abre el río Oroncillo: el paso histórico entre la meseta y el norte. Os pilla de camino a Frías: el desvío son 3 minutos.',l:['Casco con la iglesia de Santiago (siglo XVI) al final del pueblo','Ermita del Santo Cristo del Barrio, románica, en el desfiladero','Arriba, la fortaleza de Santa Engracia y el castillo de Santa Marta'],tip:'El mirador de Peña del Mazo está a unos 45 minutos andando: si vais con tiempo, la mejor vista del desfiladero.'},
+ {k:'frias',n:'Frías',lab:'Pueblos más bonitos',t:'1 h 15',b:'Castillo 2 €',p:'La ciudad más pequeña de España, colgada de una muela de roca sobre el Ebro. Calles empedradas, casas de entramado al borde del barranco y un castillo que parece salir de la piedra.',l:['Puente medieval con torre de peaje, abajo en el río','Casas colgadas, en el extremo sur de la muela','Castillo de los Velasco: subid a la torre para la vista del valle de Tobalina'],tip:'Castillo: 10:30–14:00 y 16:00–19:30 según Los Pueblos Más Bonitos. En temporada baja abre sobre todo fines de semana y festivos.'},
+ {k:'tobera',n:'Cascadas de Tobera',t:'30 min',b:'Gratis',p:'A un kilómetro de Frías: el río Molinar baja en saltos entre la ermita de la Virgen de la Hoz y un puente romano. Paseo de pasarelas muy corto.',l:['Ermita de Santa María de la Hoz, metida en el desfiladero','Puente romano y molinos'],tip:'Con lluvia de los días anteriores, las cascadas lucen mucho más.'},
+ {k:'ona',n:'Oña',t:'45 min',b:'Visita con reserva',p:'Villa monástica a orillas del Oca. El monasterio de San Salvador, fundado en 1011, guarda los panteones de condes y reyes de Castilla y una sillería gótica.',l:['Iglesia abacial y panteón real','Claustro gótico','Paseo por la judería y la plaza Mayor'],tip:'Reserva de visita: 697 893 505. Los martes por la mañana es gratis, pero no os toca.'},
+ {k:'poza',n:'Poza de la Sal',lab:'Pueblos más bonitos',t:'40 min',b:'Mirador gratis',p:'El pueblo de Félix Rodríguez de la Fuente, en lo alto de un cráter de sal (un diapiro). Las salinas abastecieron media península durante siglos.',l:['Castillo de los Rojas: ruina con vistas a la Bureba y a las salinas','Casco amurallado con la Puerta del Conjuradero','Salinas y monumento a Félix'],tip:'Subid en coche hasta cerca del castillo: la vista merece la pena aunque haga frío.'},
+ {k:'tanque',n:'El tanque de Quintanilla-Cabe Rojas',ta:'Tanque Quintanilla Cabe Rojas',t:'15 min',b:'Gratis, al aire libre',p:'Un carro de combate M-60 Patton plantado en el pueblo. Lo cedió gratis el Ministerio de Defensa y lo trajeron desde Cabezón de Pisuerga (Valladolid). Hoy es la atracción del pueblo y tiene su propia ficha en Google Maps.',l:['Le quitaron las ametralladoras, pero conserva los lanzafumígenos','Está entre Rojas y Llano de Bureba, de camino de Poza a Burgos'],tip:'Polémico: parte de los vecinos recogió firmas en contra cuando llegó. Foto rápida y con respeto.'},
+ {k:'burgos',n:'Burgos',img:'burgos',t:'3 h 30',b:'Catedral 11 €',p:'Comida, catedral y paseo de Navidad. La catedral es Patrimonio de la Humanidad y una de las cumbres del gótico.',l:['Catedral: cimborrio, capilla del Condestable, escalera Dorada y el Papamoscas','Arco de Santa María y paseo del Espolón','Plaza Mayor y el mercado navideño'],tip:'Entrada general 11 €. Último acceso a las 18:00 y se puede seguir dentro hasta las 19:00.'}
+];
+document.getElementById('stops').innerHTML=ST.map((x,i)=>'<article class="st"><div class="ph">'+(x.img?'<img src="g/'+x.img+'.webp" alt="Catedral de Burgos" loading="lazy">':ART[x.k])+'<span class="n">'+(i+1)+'</span></div><div class="bd"><h3>'+esc(x.n)+'</h3><div class="meta">'+(x.lab?'<span class="b">'+esc(x.lab)+'</span>':'')+'<span>'+esc(x.t)+' de parada</span><span>'+esc(x.b)+'</span></div><p>'+esc(x.p)+'</p><ul>'+x.l.map(y=>'<li>'+esc(y)+'</li>').join('')+'</ul><p class="tip">'+esc(x.tip)+'</p><div class="lk"><a class="pill" href="'+gm(P[x.k].q)+'" target="_blank" rel="noopener">Google Maps</a><a class="pill" href="'+ta(x.ta||x.n+' Burgos')+'" target="_blank" rel="noopener">Tripadvisor</a></div></div></article>').join('');
+
+/* Comer */
+const EAT=[
+ {n:'Asador San Lorenzo',w:'Burgos',s:'9,0',o:'2.656 opiniones',d:'El mejor valorado de Burgos en GastroRanking. Lechazo asado, morcilla y cecina. Para comer con calma.',q:'Asador San Lorenzo Burgos'},
+ {n:'Casa Pancho',w:'Burgos',s:'8,4',o:'10.262 opiniones',d:'Bar de tapas clásico del centro: famoso por su morcilla. Ideal si queréis algo rápido de pie y más tiempo de catedral.',q:'Casa Pancho Burgos'},
+ {n:'Cobo Tradición',w:'Burgos · Guía Michelin',s:'',o:'',d:'Cocina burgalesa puesta al día: morcilla a la brasa y frita con pimientos asados. Plaza de la Libertad, a dos pasos de la catedral.',q:'Cobo Tradición Burgos'},
+ {n:'Restaurante Ortiz',w:'Frías · si cambiáis el orden',s:'',o:'',d:'Clásico de Frías, comida casera con vistas al castillo y buen menú del día. Si preferís comer en el camino y cenar en Burgos.',q:'Restaurante Ortiz Frías'}
+];
+document.getElementById('eat').innerHTML=EAT.map(e=>'<article><span class="k">'+esc(e.w)+'</span><h3>'+esc(e.n)+'</h3>'+(e.s?'<span class="sc">'+e.s+'<small>/10 · '+esc(e.o)+'</small></span>':'')+'<p>'+esc(e.d)+'</p><div class="lk"><a class="pill" href="'+ta(e.q)+'" target="_blank" rel="noopener">Tripadvisor</a><a class="pill" href="'+gm(e.q)+'" target="_blank" rel="noopener">Google Maps</a></div></article>').join('');
+
+/* Plan B */
+const LEGS=[['Sajazarra → Santo Domingo de la Calzada','21 min'],['→ Belorado','19 min'],['→ San Juan de Ortega','26 min'],['→ Burgos','26 min'],['Burgos → Casa Patio (A-1)','54 min']];
+document.getElementById('legs').innerHTML=LEGS.map(l=>'<li><span>'+esc(l[0])+'</span><span>'+l[1]+'</span></li>').join('');
+
+/* Copiar */
+const toast=m=>{const t=document.getElementById('toast');t.textContent=m;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,3000);};
+document.getElementById('copy').addEventListener('click',()=>{
+  const txt='Ruta a Burgos por pueblos bonitos (≈235 km, ≈3 h 30 de coche)\n\n'+TL.filter(r=>r[0]!=='d').map(r=>r[0]+' '+r[1]).join('\n')+'\n\nRuta en Google Maps: '+gmDir(ROUTE);
+  const fb=()=>{const a=document.createElement('textarea');a.value=txt;a.style.position='fixed';a.style.opacity='0';document.body.appendChild(a);a.select();try{document.execCommand('copy');toast('Ruta copiada');}catch(e){toast('No se ha podido copiar');}a.remove();};
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(()=>toast('Ruta copiada. Pegadla en WhatsApp.'),fb);else fb();
+});
+}
+</script>
+</body>
+</html>

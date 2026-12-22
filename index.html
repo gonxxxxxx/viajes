@@ -15,7 +15,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/p2.css?v=202611051600">
+<link rel="stylesheet" href="assets/css/p2.css?v=202612222040">
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
@@ -42,7 +42,7 @@
 </div>
 
 <header>
-  <nav><a href="#que">Fotografía</a><a href="#destinos">Destinos</a><a href="#trailer">Vídeo</a><a href="#cv">CV</a></nav>
+  <nav><a href="#que">Fotografía</a><a href="#sajazarra">Último viaje</a><a href="#destinos">Destinos</a><a href="#trailer">Vídeo</a><a href="#cv">CV</a></nav>
   <a class="logo" href="#top">Gonzalo Llinares</a>
   <div class="der"><a class="pildora" href="#" id="a-portada">Portada</a><a class="pildora" href="mailto:gonzalo.llm01@gmail.com">Escríbeme</a></div>
 </header>
@@ -86,6 +86,33 @@
         <img src="assets/fotos/pm_054.jpg" alt="Chicago">
         <div class="dentro"><h4>Marketing</h4><p>ADE + Marketing y 2.º puesto en la European Markstrat. Contar un destino también es venderlo.</p></div>
       </div>
+    </div>
+  </section>
+
+  <!-- El último viaje: vídeo (Project 3) y las guías que hice para organizarlo -->
+  <section class="bloque" id="sajazarra">
+    <div class="titulo-s" data-rev><span class="sc">El último viaje · diciembre de 2026</span><h3>Sajazarra, Rioja y&nbsp;Burgos</h3></div>
+    <div class="trailer viaje" data-rev>
+      <video src="assets/video/sajazarra-avance.mp4" poster="assets/video/sajazarra.jpg" muted loop playsinline preload="none" data-vista></video>
+      <div class="dentro">
+        <span class="sc">Vídeo del viaje</span>
+        <h4>Cuatro noches entre viñas</h4>
+        <p>Un viaje en coche de dos, con base en Sajazarra. Grabado y montado por mí.</p>
+        <div><button class="boton claro" id="ver-sajazarra">Ver con sonido · 5:07</button></div>
+      </div>
+    </div>
+    <ol class="ruta" data-rev aria-label="Lugares del viaje">
+      <li>Sajazarra</li><li>Bodegas Muga</li><li>Laguardia</li><li>Logroño</li><li>Ezcaray</li><li>Burgos</li>
+    </ol>
+    <div class="intro-g" data-rev>
+      <h4>Cómo lo organicé</h4>
+      <p>Creé con IA cuatro guías web para elegir destino, repartir los días y decidir sobre la marcha.</p>
+    </div>
+    <div class="guias">
+      <a class="guia" data-rev href="https://claude.ai/artifact/JWKEQc7ympQjPiq5r6vXUY" target="_blank" rel="noopener"><span class="sc">1 · Elegir</span><b>Doce pueblos, un puente</b><p>Doce pueblos comparados: distancia, alojamiento con precio y dónde comer.</p><span class="ir">Abrir la guía ↗</span></a>
+      <a class="guia" data-rev href="https://claude.ai/artifact/V7yGigfvpH7bbbuFKTz2KL" target="_blank" rel="noopener"><span class="sc">2 · Planificar</span><b>Puente en Sajazarra</b><p>Más de 50 planes con horarios, precios y tiempos en coche, y un calendario para montarlo entre dos.</p><span class="ir">Abrir la guía ↗</span></a>
+      <a class="guia" data-rev href="guias/anochecer/" target="_blank" rel="noopener"><span class="sc">3 · Cada tarde</span><b>Rutas al anochecer</b><p>Cuatro rutas de tarde ajustadas a la hora de la puesta de sol, con cena incluida.</p><span class="ir">Abrir la guía ↗</span></a>
+      <a class="guia" data-rev href="guias/burgos/" target="_blank" rel="noopener"><span class="sc">4 · Excursión</span><b>Ruta a Burgos</b><p>Un día por pueblos de piedra, hora a hora, con mapa y plan B si llueve.</p><span class="ir">Abrir la guía ↗</span></a>
     </div>
   </section>
 
@@ -251,7 +278,7 @@
   <span class="cnt sc" id="lbc"></span>
 </div>
 
-<script src="assets/js/p2.js?v=202611051600"></script>
+<script src="assets/js/p2.js?v=202612222040"></script>
 <script type="module">
 // ---------- Esfera de fotos ----------
 import * as THREE from 'three';

@@ -45,6 +45,9 @@ function volverPortada() {
   videos.forEach(v => v.play().catch(() => {}));
 }
 $('entrar').onclick = entrar;
+// Enlace directo a una sección (p. ej. /viajes/#sajazarra desde el CV): se salta la portada
+const directa = location.hash.length > 1 && document.querySelector(location.hash);
+if (directa && directa.id !== 'top') addEventListener('load', () => { entrar(); setTimeout(() => directa.scrollIntoView({ behavior: 'instant' }), 100); });
 $('a-portada').onclick = e => { e.preventDefault(); volverPortada(); };
 addEventListener('keydown', e => { if (e.key === 'Enter' && document.body.classList.contains('cerrado')) entrar(); });
 
@@ -166,6 +169,7 @@ $('galeria-todo').onclick = () => abrirFoto(P2.orden[0]);
 // Vídeos de las tarjetas y del tráiler: solo se reproducen cuando se ven
 const enVista = new IntersectionObserver(es => es.forEach(e => { e.isIntersecting ? e.target.play().catch(() => {}) : e.target.pause(); }), { threshold: .2 });
 document.querySelectorAll('video[data-vista]').forEach(v => enVista.observe(v));
+$('ver-sajazarra').onclick = () => abrirVideo(matchMedia('(max-width: 820px)').matches ? 'assets/video/sajazarra-720.mp4' : 'assets/video/sajazarra.mp4');
 $('ver-trailer').onclick = () => abrirVideo('assets/video/viaje2.mp4?v=202611051600');
 
 P2.listo.then(() => {
